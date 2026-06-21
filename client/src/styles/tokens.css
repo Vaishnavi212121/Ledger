@@ -1,0 +1,66 @@
+:root {
+  /* Color — instrument-panel palette, not generic eco-green-on-cream */
+  --forest-black: #0f1b14;
+  --paper: #f7f5ef;
+  --moss: #3d8361;
+  --moss-dim: #2e6649;
+  --ember: #e8704a;
+  --stone: #c9bfae;
+  --panel: #1f2d24;
+  --panel-light: #28392e;
+
+  /* Type roles:
+     display = condensed grotesk (Archivo) for big numbers/headlines
+     body    = humanist serif (Fraunces) to keep it warm, not clinical
+     mono    = JetBrains Mono for data readouts — the "instrument" feel */
+  --font-display: 'Archivo', system-ui, sans-serif;
+  --font-body: 'Fraunces', Georgia, serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+
+  --shadow-panel: 0 1px 0 rgba(247, 245, 239, 0.06) inset, 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--forest-black);
+  color: var(--paper);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--moss);
+  outline-offset: 2px;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}

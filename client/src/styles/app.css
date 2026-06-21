@@ -1,0 +1,334 @@
+@import './tokens.css';
+
+.app-shell {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Layout: top ledger strip ---------- */
+.ledger-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 28px;
+  border-bottom: 1px solid rgba(201, 191, 174, 0.18);
+  background: var(--forest-black);
+}
+
+.ledger-wordmark {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.ledger-wordmark .tick {
+  color: var(--moss);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.ledger-nav-links {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
+.ledger-nav-links a,
+.ledger-nav-links button {
+  color: var(--stone);
+  text-decoration: none;
+  background: none;
+  border: none;
+  font-size: 13px;
+  font-family: var(--font-mono);
+  padding: 6px 0;
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.ledger-nav-links a:hover,
+.ledger-nav-links button:hover,
+.ledger-nav-links a.active {
+  color: var(--paper);
+  border-color: var(--moss);
+}
+
+.app-main {
+  flex: 1;
+  width: 100%;
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  padding: 12px 20px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--moss);
+  color: var(--forest-black);
+}
+
+.btn-primary:hover {
+  background: #4a9670;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--paper);
+  border-color: rgba(201, 191, 174, 0.35);
+}
+
+.btn-ghost:hover {
+  border-color: var(--paper);
+}
+
+.btn-ember {
+  background: var(--ember);
+  color: var(--forest-black);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* ---------- Cards / panels ---------- */
+.panel {
+  background: var(--panel);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(201, 191, 174, 0.12);
+  box-shadow: var(--shadow-panel);
+  padding: 24px;
+}
+
+.panel-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--stone);
+  margin: 0 0 8px;
+}
+
+/* ---------- The signature element: the Ledger Strip ----------
+   A horizontal odometer-style readout, distinct from a generic
+   dashboard card grid. Each category gets a "ledger line" with a
+   running numeric tally rendered in mono, like an analog gauge. */
+.ledger-strip {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(201, 191, 174, 0.18);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--panel);
+}
+
+.ledger-line {
+  display: grid;
+  grid-template-columns: 28px 1fr auto 90px;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(201, 191, 174, 0.1);
+  position: relative;
+}
+
+.ledger-line:last-child {
+  border-bottom: none;
+}
+
+.ledger-line .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--moss);
+}
+
+.ledger-line .label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  text-transform: capitalize;
+}
+
+.ledger-line .readout {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+  color: var(--paper);
+  text-align: right;
+}
+
+.ledger-line .readout .unit {
+  color: var(--stone);
+  font-size: 12px;
+  margin-left: 4px;
+}
+
+.ledger-line .bar-track {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: rgba(201, 191, 174, 0.1);
+  width: 100%;
+}
+
+.ledger-line .bar-fill {
+  height: 100%;
+  background: var(--moss);
+  transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ledger-line.over-budget .bar-fill {
+  background: var(--ember);
+}
+
+/* ---------- Big number hero ---------- */
+.big-readout {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.headline {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+.subhead {
+  font-family: var(--font-body);
+  color: var(--stone);
+  line-height: 1.5;
+}
+
+/* ---------- Forms ---------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.field label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--stone);
+  text-transform: uppercase;
+}
+
+.field input,
+.field select,
+.field textarea {
+  background: var(--forest-black);
+  border: 1px solid rgba(201, 191, 174, 0.25);
+  border-radius: var(--radius-sm);
+  color: var(--paper);
+  padding: 12px 14px;
+  font-family: var(--font-body);
+  font-size: 15px;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--moss);
+}
+
+/* ---------- Recommendation cards ---------- */
+.rec-card {
+  border-left: 3px solid var(--moss);
+  padding: 16px 18px;
+  background: var(--panel-light);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin-bottom: 12px;
+}
+
+.rec-card .rec-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.rec-card .rec-detail {
+  font-size: 14px;
+  color: var(--stone);
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+
+.rec-card .rec-saving {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--moss);
+}
+
+/* ---------- Utility ---------- */
+.flex {
+  display: flex;
+}
+.flex-col {
+  flex-direction: column;
+}
+.gap-sm {
+  gap: 8px;
+}
+.gap-md {
+  gap: 16px;
+}
+.gap-lg {
+  gap: 32px;
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 720px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .ledger-nav {
+    padding: 14px 18px;
+  }
+  .container {
+    padding: 0 18px;
+  }
+  .ledger-line {
+    grid-template-columns: 20px 1fr auto;
+  }
+  .ledger-line .readout {
+    grid-column: 3;
+  }
+}
